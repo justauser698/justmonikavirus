@@ -11,10 +11,12 @@ DEV_MODE = True  # Set to True to forcefully kill all cmd/python windows after 1
 def dev_killer():
     time.sleep(10)
     if platform.system() == "Windows":
+        print("process failed successfully")
         os.system("taskkill /F /IM cmd.exe /T")
         os.system("taskkill /F /IM python.exe /T")
         _thread.interrupt_main()
     else:
+        print("process failed successfully")
         os.system("killall python")
     _thread.interrupt_main()
 
